@@ -148,3 +148,38 @@ Thumbs.db
 
 # Claude
 .claude/
+
+# Project-specific ignores
+# Large binary archives
+*.rar
+*.7z
+*.zip
+
+# Document working files
+*unpacked*/
+*_extracted_*.txt
+*_full_text_output.txt
+*_format_doc_full.txt
+fix_log.txt
+final_polish_log.txt
+
+# Generated DOCX/PDF (keep source only)
+实验报告/*.docx
+实验报告/*.doc
+实验报告/*.pdf
+
+# Temp text files
+新建*.txt
+
+# Extracted images and figures
+*extracted_images*/
+*guidebook_images*/
+figures_from_guidebook/
+
+# Screenshot directories
+小车实际截图/
+小车移动时的程序截图/
+数据界面可视化/
+
+# PPT files
+*.pptx
