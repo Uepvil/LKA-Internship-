@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>车道居中控制系统 — 答辩准备资料</title>
+<style>
+  :root {
+    --bg: #f5f5f5;
+    --card-bg: #ffffff;
+    --text: #333333;
+    --text-secondary: #555555;
+    --heading: #1a1a2e;
+    --accent: #2c6fce;
+    --accent-light: #e8f0fe;
+    --border: #e0e0e0;
+    --code-bg: #1e1e2e;
+    --code-text: #cdd6f4;
+    --tag-bg: #fff3cd;
+    --tag-text: #856404;
+    --success: #198754;
+    --warning: #e67e22;
+    --danger: #dc3545;
+    --info: #0dcaf0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    padding: 40px 50px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .header h1 { font-size: 2rem; margin-bottom: 8px; letter-spacing: 2px; }
+  .header .subtitle { font-size: 1.1rem; opacity: 0.8; }
+  .header .meta { margin-top: 16px; font-size: 0.9rem; opacity: 0.65; }
+
+  /* Section */
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 32px 40px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  h2 {
+    color: var(--heading);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .num {
+    background: var(--accent);
+    color: #fff;
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  h3 {
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin: 24px 0 12px 0;
+  }
+  h4 {
+    color: var(--heading);
+    font-size: 1.05rem;
+    margin: 16px 0 8px 0;
+  }
+  p { margin-bottom: 10px; color: var(--text-secondary); }
+
+  /* Architecture diagram */
+  .arch-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px 0;
+    font-size: 0.9rem;
+  }
+  .arch-box {
+    background: var(--accent-light);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 18px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 100px;
+  }
+  .arch-arrow {
+    font-size: 1.4rem;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  thead { background: var(--accent); color: #fff; }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  tbody tr:nth-child(even) { background: #fafafa; }
+  tbody tr:hover { background: var(--accent-light); }
+
+  /* Code */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 12px 0;
+  }
+  code {
+    background: #eee;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.88em;
+    color: #d63384;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    color: var(--code-text);
+  }
+
+  /* Formula */
+  .formula {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 14px 20px;
+    margin: 14px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.05rem;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .tag-p { background: #e8f0fe; color: #2c6fce; }
+  .tag-i { background: #fff3cd; color: #856404; }
+  .tag-d { background: #d1e7dd; color: #0f5132; }
+
+  /* Flow list */
+  .flow-steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+  }
+  .flow-steps li {
+    counter-increment: step;
+    padding: 8px 0 8px 50px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .flow-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 32px; height: 32px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  /* Filter cards */
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .filter-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    background: #fafbfc;
+  }
+  .filter-card .filter-name {
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+  .filter-card .filter-desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  /* Iteration timeline */
+  .iter-table td:first-child {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--accent);
+  }
+
+  /* Q&A */
+  .qa-item {
+    margin-bottom: 18px;
+    padding: 16px 20px;
+    background: #fafbfc;
+    border-radius: 8px;
+    border-left: 4px solid var(--warning);
+  }
+  .qa-item .q {
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 6px;
+  }
+  .qa-item .a {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+  }
+
+  /* Highlight */
+  .highlight {
+    background: linear-gradient(transparent 60%, #ffeaa7 60%);
+    padding: 0 4px;
+  }
+
+  /* TOC */
+  .toc { list-style: none; padding: 0; columns: 2; }
+  .toc li { margin-bottom: 6px; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .container { padding: 0; }
+    .card { padding: 20px 24px; }
+    .header { padding: 28px 24px; }
+    .header h1 { font-size: 1.4rem; }
+    .filter-grid { grid-template-columns: 1fr; }
+    .toc { columns: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ==================== HEADER ==================== -->
+<div class="header">
+  <h1>🚗 车道居中控制系统</h1>
+  <div class="subtitle">Lane Centering Control (LCC) — 实验报告答辩准备</div>
+  <div class="meta">武汉理工大学 · 汽车工程学院 · 车辆gcgj2301 · 田盛宇 · 2026年7月</div>
+</div>
+
+<!-- ==================== 目录 ==================== -->
+<div class="card">
+  <h2><span class="num">📑</span> 目 录</h2>
+  <ol class="toc">
+    <li><a href="#s1">系统总体架构</a></li>
+    <li><a href="#s2">config.py — 全局配置文件</a></li>
+    <li><a href="#s3">lane_detector.py — 车道检测核心</a></li>
+    <li><a href="#s4">lks_main.py — 主程序控制逻辑</a></li>
+    <li><a href="#s5">chassis_control.py — 底盘通信模块</a></li>
+    <li><a href="#s6">关键算法原理总结</a></li>
+    <li><a href="#s7">答辩可能被问到的问题</a></li>
+  </ol>
+</div>
+
+<!-- ==================== 1. 系统总体架构 ==================== -->
+<div class="card" id="s1">
+  <h2><span class="num">1</span> 系统总体架构</h2>
+
+  <p>系统采用 <strong>四层模块化架构</strong>，自上而下为：</p>
+
+  <div class="arch-diagram">
+    <div class="arch-box">📷 摄像头<br><small>320×240 / 30fps</small></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">🔍 车道检测层<br><small>lane_detector.py</small></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">🧠 决策控制层<br><small>lks_main.py</small></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-box">⚙️ 执行层<br><small>chassis_control.py</small></div>
+  </div>
+
+  <table>
+    <thead><tr><th>层次</th><th>功能</th><th>对应代码</th></tr></thead>
+    <tbody>
+      <tr><td>环境感知层</td><td>USB摄像头采集图像 (320×240, 30fps)</td><td><code>lks_main.py</code> 主循环</td></tr>
+      <tr><td>车道检测层</td><td>图像处理 → 车道线提取 → 偏差计算</td><td><code>lane_detector.py</code></td></tr>
+      <tr><td>决策控制层</td><td>偏差→舵机映射 + 自适应滤波 + 安全保护</td><td><code>lks_main.py</code> 控制逻辑</td></tr>
+      <tr><td>执行层</td><td>串口通信，500Hz持续发送控制指令</td><td><code>chassis_control.py</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>多线程架构（3个线程）</h3>
+  <table>
+    <thead><tr><th>线程</th><th>频率</th><th>职责</th></tr></thead>
+    <tbody>
+      <tr><td><strong>图像处理主线程</strong></td><td>~25-30 fps</td><td>摄像头读取 → 车道检测 → 偏差计算 → 舵机映射 → 避障检查 → 更新共享状态</td></tr>
+      <tr><td><strong>底盘高频发送线程</strong></td><td>~500 Hz</td><td>循环读取共享状态，组装8字节串口数据包，持续发送到底盘控制板</td></tr>
+      <tr><td><strong>传感器读取线程</strong></td><td>~10 Hz</td><td>读取 IMU / 超声波 / GPS / 激光传感器数据，存入线程安全缓存</td></tr>
+    </tbody>
+  </table>
+
+  <p>🔑 <strong>为什么需要500Hz高频发送？</strong>底盘控制板需要高频连续指令才能维持舵机位置，单次或低频发包不足以驱动舵机稳定在目标位置。独立线程确保控制指令发送不受图像处理耗时影响。</p>
+</div>
+
+<!-- ==================== 2. config.py ==================== -->
+<div class="card" id="s2">
+  <h2><span class="num">2</span> config.py — 全局配置文件</h2>
+  <p><strong>作用</strong>：集中管理所有可调参数，是系统参数的"控制面板"。</p>
+
+  <h3>关键参数详解</h3>
+
+  <h4>2.1 舵机映射核心公式</h4>
+  <div class="formula">
+    servo = K × (−error) + B<br>
+    <small>其中 K ≈ 10.59, B = 1450</small>
+  </div>
+
+  <pre><code># 舵机 PWM 值范围
+SERVO_MIN = 1000                # 左转极限
+SERVO_MAX = 2000                # 右转极限
+SERVO_CENTER = 1500             # 理论中位
+
+# 直行标定零点（非1500！存在机械安装偏差）
+_ORIG_SERVO_REF = 1450
+
+# 比例系数计算
+ERROR_RANGE = 80                # 视觉误差范围(px)
+_SERVO_BASE_K = 1.1 × (2000 − 1450) / 80   # = 7.5625
+SERVO_GAIN = 1.8                             # 转向增益
+SERVO_K = 7.5625 × 1.8 ≈ 10.59              # 最终比例系数
+SERVO_B = 1450                                # 偏差=0时的基准舵机值</code></pre>
+
+  <p>🔑 <strong>偏差方向说明</strong>：error &gt; 0（车辆偏右）→ servo &lt; 1450 → 左转；error &lt; 0（偏左）→ servo &gt; 1450 → 右转。公式中取负号是因为偏差定义与舵机转向方向相反。</p>
+
+  <h4>2.2 图像处理参数</h4>
+  <table>
+    <thead><tr><th>参数</th><th>值</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td><code>GAUSSIAN_KERNEL_SIZE</code></td><td>3</td><td>高斯核大小（奇数），越大模糊越强</td></tr>
+      <tr><td><code>CANNY_LOW_THRESHOLD</code></td><td>165</td><td>Canny低阈值（高阈值 = 低阈值 × 3 = 495）</td></tr>
+      <tr><td><code>HOUGH_THRESHOLD</code></td><td>40</td><td>累加器阈值：获得 ≥40 票才判定为直线</td></tr>
+      <tr><td><code>HOUGH_MIN_LINE_LEN</code></td><td>20</td><td>最小线段长度（像素），过滤短碎线段</td></tr>
+      <tr><td><code>HOUGH_MAX_LINE_GAP</code></td><td>10</td><td>最大断裂间隙（像素），连接断续车道线</td></tr>
+      <tr><td><code>ANGLE_LOW_THRESHOLD</code></td><td>20°</td><td>角度下限，过滤接近水平的线段</td></tr>
+      <tr><td><code>ANGLE_HIGH_THRESHOLD</code></td><td>80°</td><td>角度上限，过滤接近垂直的线段</td></tr>
+    </tbody>
+  </table>
+
+  <h4>2.3 安全保护参数</h4>
+  <table>
+    <thead><tr><th>参数</th><th>值</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td><code>MAX_ERROR</code></td><td>40</td><td>偏差限幅（像素），防止过度转向</td></tr>
+      <tr><td><code>MOTOR_TIMEOUT</code></td><td>2.0s</td><td>通信超时保护，超时自动停车</td></tr>
+      <tr><td><code>OBSTACLE_THRESHOLD_CM</code></td><td>30cm</td><td>超声波避障触发距离</td></tr>
+      <tr><td><code>DEFAULT_SCS_MODE</code></td><td>阿克曼</td><td>默认前轮转向模式</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 3. lane_detector.py ==================== -->
+<div class="card" id="s3">
+  <h2><span class="num">3</span> lane_detector.py — 车道检测核心模块</h2>
+
+  <h3>完整处理流程（8步）</h3>
+  <ol class="flow-steps">
+    <li><strong>灰度化</strong> — BGR三通道 → 单通道，降低计算量</li>
+    <li><strong>高斯滤波</strong> — 3×3核卷积，抑制高斯噪声，保留边缘</li>
+    <li><strong>CLAHE增强</strong> — 自适应直方图均衡化，改善不均匀光照</li>
+    <li><strong>Canny边缘检测</strong> — 双阈值(165/495)，提取边缘特征</li>
+    <li><strong>ROI区域截取</strong> — 梯形掩膜，只保留道路区域</li>
+    <li><strong>霍夫变换直线检测</strong> — 概率霍夫变换提取直线段</li>
+    <li><strong>六级过滤机制</strong> — 逐步排除假阳性线段</li>
+    <li><strong>车道线拟合与偏差计算</strong> — 中位数法拟合，计算横向偏差</li>
+  </ol>
+
+  <h3>Canny边缘检测原理</h3>
+  <p>Canny算法四步：①高斯滤波平滑图像 → ②计算梯度幅值和方向 → ③<strong>非极大值抑制</strong>（细化边缘，只保留局部最大值）→ ④<strong>双阈值检测+边缘连接</strong>：高于495的像素确定为强边缘，低于165的不是边缘，介于两者之间则看是否与强边缘相连。Canny具有低误检率、高定位精度和单边缘响应的优点。</p>
+
+  <h3>霍夫变换原理</h3>
+  <p>将图像空间(x,y)的点映射到参数空间(ρ,θ)进行投票。ρ=2表示距离精度2像素，θ=1°表示角度精度1度。<strong>概率霍夫变换(HoughLinesP)</strong>比标准霍夫变换更快，直接输出线段端点坐标。累加阈值40表示参数空间中获得≥40票的点才判定为直线，值越大检测到的线段越少但置信度越高。</p>
+
+  <h3>六级过滤机制（核心创新）</h3>
+  <div class="filter-grid">
+    <div class="filter-card">
+      <div class="filter-name">① 角度滤波</div>
+      <div class="filter-desc">只保留20°~80°的线段。排除接近水平的阴影/标线和接近垂直的电线杆/建筑物边缘。</div>
+    </div>
+    <div class="filter-card">
+      <div class="filter-name">② 底部锚点过滤</div>
+      <div class="filter-desc">至少一个端点必须在图像底部35%区域内。真实车道线从路面（图像底部）向上延伸，排除悬浮在画面上方的虚假边缘。</div>
+    </div>
+    <div class="filter-card">
+      <div class="filter-name">③ 墙面侧边过滤</div>
+      <div class="filter-desc">线段两端都在图像左右边缘30px内→丢弃。专门解决白墙-黑地面交界产生的强近垂直边缘被误检为车道线的问题。</div>
+    </div>
+    <div class="filter-card">
+      <div class="filter-name">④ 位置优选过滤</div>
+      <div class="filter-desc">候选线段x坐标与历史位置偏差&gt;60px→丢弃。解决车道分叉口中间隔离带产生假线导致车辆冲向隔离带的问题。</div>
+    </div>
+    <div class="filter-card">
+      <div class="filter-name">⑤ 绿色禁区过滤</div>
+      <div class="filter-desc">HSV色彩空间生成绿色掩码(H:35~85)，膨胀后擦除边缘图中绿色区域的像素。解决绿色隔离带边缘被误检为车道线的问题。</div>
+    </div>
+    <div class="filter-card">
+      <div class="filter-name">⑥ 压线重分类</div>
+      <div class="filter-desc">检测到只有单侧有线时，按历史位置将误分到另一侧的线段重新归类。解决转弯压线导致左右分类错误的问题。</div>
+    </div>
+  </div>
+
+  <h3>车道线拟合方法</h3>
+  <pre><code># 中位数法拟合（比最小二乘法对离群值更鲁棒）
+left_slope = np.median(left_slopes)         # 斜率取中位数
+left_intercept = np.median(left_intercepts)  # 截距取中位数
+left_x = left_slope × ref_y + left_intercept  # 计算参考行上的x坐标
+
+# 双侧检测 → 直接计算车道中心
+lane_center = (left_x + right_x) / 2
+error = image_center − lane_center   # 正=偏右需左转，负=偏左需右转</code></pre>
+
+  <h3>车道记忆与丢线保持机制</h3>
+  <table>
+    <thead><tr><th>场景</th><th>策略</th><th>核心代码</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>双侧检测正常</strong></td>
+        <td>直接计算车道中心，更新记忆</td>
+        <td><code>lane_width_ema = 0.7×width + 0.3×ema</code></td>
+      </tr>
+      <tr>
+        <td><strong>单侧丢线</strong></td>
+        <td>用EMA车道宽度推算另一侧，自适应混合权重</td>
+        <td><code>right_x = left_x + lane_width_ema</code><br>持续&gt;15帧→新值权重0.85；否则0.65</td>
+      </tr>
+      <tr>
+        <td><strong>双侧丢线</strong></td>
+        <td>指数衰减保持，35帧内逐帧衰减</td>
+        <td><code>error *= 0.94^lost_frames</code></td>
+      </tr>
+      <tr>
+        <td><strong>超时归零</strong></td>
+        <td>超过35帧后缓慢回中</td>
+        <td>保留约20%转向量继续衰减，&lt;3%时归零</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 4. lks_main.py ==================== -->
+<div class="card" id="s4">
+  <h2><span class="num">4</span> lks_main.py — 主程序控制逻辑</h2>
+
+  <h3>主循环核心流程</h3>
+  <pre><code>while running:
+    # 1. 读取摄像头帧
+    ret, frame = cap.read()
+
+    # 2. 车道线检测 → 得到偏差 error (像素)
+    processed_frame, error = detector.process(frame)
+
+    # 3. 偏差 → 舵机PWM（比例控制）
+    servo_position = error_to_servo_position(error)
+    # 内部: servo = 10.59 × (−error) + 1450
+
+    # 4. 自适应平滑滤波（EMA）
+    lost = detector._lost_frames
+    if lost == 0:      ALPHA = 0.75   # 正常检测：快速响应弯道
+    elif lost <= 10:   ALPHA = 0.50   # 短暂丢线：稳定保持当前转向
+    else:              ALPHA = 0.35   # 长期丢线：缓慢回中
+
+    # S弯反转加速：方向反转时 ALPHA + 0.10
+    if (last_servo − CENTER) × (servo − CENTER) &lt; 0:
+        ALPHA += 0.10
+
+    # 一阶指数平滑
+    servo = int(ALPHA × servo + (1−ALPHA) × last_servo)
+
+    # 5. 硬件限幅
+    servo = clip(servo, 1000, 2000)
+
+    # 6. 超声波避障检查
+    if distance &lt; 30cm: motor = 0  # 紧急停车
+
+    # 7. 更新共享状态 → 500Hz线程自动发送
+    update_control(motor_duty, servo)</code></pre>
+
+  <h3>自适应ALPHA滤波的原理</h3>
+  <div class="formula">
+    y(t) = α · x(t) + (1−α) · y(t−1)
+  </div>
+  <table>
+    <thead><tr><th>α 值</th><th>适用场景</th><th>效果</th></tr></thead>
+    <tbody>
+      <tr><td><strong>0.75</strong></td><td>车道线检测正常（lost=0）</td><td>响应快，平滑弱 → 适合弯道快速跟随</td></tr>
+      <tr><td><strong>0.50</strong></td><td>短暂丢线（lost≤10帧）</td><td>中等平滑 → 保持当前转向，减缓变化</td></tr>
+      <tr><td><strong>0.35</strong></td><td>长期丢线（lost&gt;10帧）</td><td>平滑强，响应慢 → 缓慢回归中位，防止抖动</td></tr>
+      <tr><td><strong>+0.10</strong></td><td>S弯方向反转</td><td>加速方向切换 → 防止过渡段转向滞后冲出赛道</td></tr>
+    </tbody>
+  </table>
+
+  <h3>多线程共享状态机制</h3>
+  <pre><code># 全局共享状态 + 线程锁
+_chassis_state = {'motor': 0, 'servo': 1500, 'active': False}
+_chassis_lock = threading.Lock()
+
+# 主线程写入（每帧更新一次，~25Hz）
+def update_control(motor, servo):
+    with _chassis_lock:
+        _chassis_state['motor'] = motor
+        _chassis_state['servo'] = servo
+
+# 500Hz发送线程读取（每2ms读取一次）
+def chassis_sender_thread():
+    while running:
+        with _chassis_lock:
+            m = _chassis_state['motor']
+            s = _chassis_state['servo']
+        chassis.send_command(motor_value=m, servo_value=s)
+        time.sleep(0.002)  # 500 Hz</code></pre>
+
+  <h3>四层安全保护机制</h3>
+  <table>
+    <thead><tr><th>层级</th><th>机制</th><th>实现位置</th></tr></thead>
+    <tbody>
+      <tr><td>第一层</td><td><strong>偏差限幅</strong>：error截断到[-40, +40]像素</td><td>lane_detector.py 拟合阶段</td></tr>
+      <tr><td>第二层</td><td><strong>舵机限幅</strong>：PWM截断到[1000, 2000]</td><td>lks_main.py 控制阶段</td></tr>
+      <tr><td>第三层</td><td><strong>超声波避障</strong>：距离&lt;30cm紧急停车</td><td>lks_main.py 每帧检查</td></tr>
+      <tr><td>第四层</td><td><strong>通信超时保护</strong>：2秒无指令自动停车</td><td>chassis_control.py 独立实现</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 5. chassis_control.py ==================== -->
+<div class="card" id="s5">
+  <h2><span class="num">5</span> chassis_control.py — 底盘通信模块</h2>
+
+  <h3>串口通信协议</h3>
+  <p>上位机(Jetson Nano)与底盘控制板(STM32)之间通过UART串口通信：</p>
+  <table>
+    <thead><tr><th>参数</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>物理接口</td><td>Jetson Nano UART1 → <code>/dev/ttyTHS1</code></td></tr>
+      <tr><td>波特率</td><td>115200 bps</td></tr>
+      <tr><td>数据包格式</td><td>8字节二进制包</td></tr>
+    </tbody>
+  </table>
+
+  <h4>发送指令包（8字节）</h4>
+  <div class="arch-diagram">
+    <div class="arch-box">0xFF<br><small>帧头</small></div>
+    <div class="arch-box">符号位<br><small>0=正转</small></div>
+    <div class="arch-box">电机L<br><small>低字节</small></div>
+    <div class="arch-box">电机H<br><small>高字节</small></div>
+    <div class="arch-box">舵机L<br><small>低字节</small></div>
+    <div class="arch-box">舵机H<br><small>高字节</small></div>
+    <div class="arch-box">模式<br><small>0=阿克曼</small></div>
+    <div class="arch-box">大灯<br><small>0/1</small></div>
+    <div class="arch-box">0xFE<br><small>帧尾</small></div>
+  </div>
+  <p style="text-align:center; margin-top:8px;"><small>电机值和舵机值均为<strong>小端序（Little-Endian）</strong>编码</small></p>
+
+  <h3>Motor类 — 三种控制方式</h3>
+  <table>
+    <thead><tr><th>方式</th><th>方法</th><th>参数范围</th><th>原理</th></tr></thead>
+    <tbody>
+      <tr><td><strong>占空比控制</strong></td><td><code>writeDuty(duty)</code></td><td>0.0 ~ 0.2</td><td>直接设置PWM占空比，默认0.075低速行驶</td></tr>
+      <tr><td><strong>转速控制</strong></td><td><code>writeRPM(rpm)</code></td><td>900 ~ 2500 RPM</td><td>底盘内部闭环维持目标转速</td></tr>
+      <tr><td><strong>线速度控制</strong></td><td><code>writeVelocity(vel)</code></td><td>m/s</td><td>内部换算：rpm = vel×60×传动比/(2π×车轮半径)<br>再换算为占空比（考虑电机死区100RPM）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Servo类 — 两种控制方式</h3>
+  <table>
+    <thead><tr><th>方式</th><th>方法</th><th>参数范围</th></tr></thead>
+    <tbody>
+      <tr><td><strong>位置控制</strong></td><td><code>position_write(pwm)</code></td><td>800 ~ 2200 μs（物理极限），有效 1000 ~ 2000</td></tr>
+      <tr><td><strong>角度控制</strong></td><td><code>delta_write(angle)</code></td><td>−20° ~ +20°（约 ±0.349 rad）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>三种转向模式</h3>
+  <table>
+    <thead><tr><th>模式</th><th>代码</th><th>特点</th><th>使用场景</th></tr></thead>
+    <tbody>
+      <tr><td><strong>阿克曼转向</strong></td><td>0x00</td><td>前轮转向，与真实汽车一致，转向稳定</td><td>默认模式，车道保持实验使用</td></tr>
+      <tr><td>四轮异向</td><td>0x01</td><td>前后轮反向偏转，转弯半径小</td><td>狭小空间机动（❌ 实验不用）</td></tr>
+      <tr><td>四轮同向</td><td>0x02</td><td>前后轮同向偏转，斜向平移</td><td>侧向泊车（❌ 实验不用）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>反馈数据解析（14字节）</h3>
+  <p>底盘回传14字节状态包，包含：轮速(RPM)、舵机实际位置、转向模式、转向灯状态、大灯/尾灯状态、VESC转速 → 可计算实际车速。</p>
+  <pre><code>car_speed = (rpm_raw × 2π × WHEEL_RADIUS) / (60 × TRANS_RATIO)</code></pre>
+</div>
+
+<!-- ==================== 6. 关键算法原理总结 ==================== -->
+<div class="card" id="s6">
+  <h2><span class="num">6</span> 关键算法原理总结</h2>
+
+  <h3>6.1 比例控制（P控制）</h3>
+  <div class="formula">servo = K · (−error) + B &nbsp;&nbsp; 其中 K≈10.59, B=1450</div>
+  <p>最简单的控制器，偏差越大转向越大，两者呈线性关系。<strong>优点</strong>：结构简单、参数物理意义明确、调试方便。<strong>缺点</strong>：固定参数难以适应所有弯道形态，无积分项（无法消除稳态误差），无微分项（无法预测趋势）。</p>
+
+  <h3>6.2 自适应EMA平滑滤波</h3>
+  <div class="formula">servo<sub>t</sub> = α · servo<sub>target</sub> + (1−α) · servo<sub>t−1</sub></div>
+  <p>核心创新在于 <strong>α 不是固定的</strong>——根据车道线检测状态分三档（0.75/0.50/0.35），S弯反转时额外 +0.10。实现了 <span class="highlight">"正常时跟得上、丢线时不乱转、S弯时切换快"</span> 的效果。</p>
+
+  <h3>6.3 车道记忆与丢线保持</h3>
+  <ul>
+    <li><strong>单侧丢线</strong>：EMA宽度推算 + 自适应混合权重（短时历史为主→长时新值为主）</li>
+    <li><strong>双侧丢线</strong>：指数衰减保持（35帧内 <code>×0.94^帧数</code>），避免突然回正冲出赛道</li>
+    <li><strong>EMA车道宽度</strong>：<code>width_ema = 0.7×current + 0.3×history</code>，使宽度估计平稳适应弯道变化</li>
+  </ul>
+
+  <h3>6.4 七轮迭代优化历程</h3>
+  <table class="iter-table">
+    <thead><tr><th>轮次</th><th>解决的核心问题</th><th>关键修改</th></tr></thead>
+    <tbody>
+      <tr><td>第1轮</td><td>S弯丢线直行、白墙干扰、单侧硬编码</td><td>新增车道记忆、墙面过滤、自适应平滑</td></tr>
+      <tr><td>第2轮</td><td>🚨 转向模式设置错误</td><td>四轮异向 → <strong>阿克曼转向</strong>（关键修复）</td></tr>
+      <tr><td>第3轮</td><td>分叉口冲向隔离带</td><td>新增位置优选过滤（60px容差）</td></tr>
+      <tr><td>第4轮</td><td>绿色隔离带误检测</td><td>HSV绿色禁区边缘擦除</td></tr>
+      <tr><td>第5轮</td><td>转弯压线分类错误、踢脚线干扰</td><td>压线重分类、踢脚线加强过滤</td></tr>
+      <tr><td>第6轮</td><td>丢线衰减过快导致弯道冲出</td><td>衰减系数 0.90→0.94，超时帧数 25→35</td></tr>
+      <tr><td>第7轮</td><td>C弯漂移、S弯转向滞后</td><td>EMA宽度、自适应混合权重、曲线感知α</td></tr>
+    </tbody>
+  </table>
+
+  <h3>测试结果</h3>
+  <table>
+    <thead><tr><th>工况</th><th>通过率</th><th>典型偏差</th></tr></thead>
+    <tbody>
+      <tr><td>直道</td><td>100%</td><td>均值≈8px，标准差≈5px</td></tr>
+      <tr><td>C弯（90°）</td><td>100%（优化后）</td><td>弯道入口≈25px，稳态≈15px</td></tr>
+      <tr><td>S弯</td><td>＞90%（优化后）</td><td>过渡段最大≈30px</td></tr>
+      <tr><td>分叉口</td><td>100%</td><td>无跑偏</td></tr>
+      <tr><td>白墙干扰</td><td>100%</td><td>偏移＜10px</td></tr>
+      <tr><td>绿色隔离带</td><td>100%</td><td>假线完全消除</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 7. Q&A ==================== -->
+<div class="card" id="s7">
+  <h2><span class="num">7</span> 答辩可能被问到的问题</h2>
+
+  <div class="qa-item">
+    <div class="q">❓ Q1：为什么用霍夫变换而不用深度学习方法？</div>
+    <div class="a"><strong>答：</strong>嵌入式平台（Jetson Nano）计算资源有限，深度学习方法需要大量标注数据和较高算力，实时性难以保证。传统霍夫变换方法轻量、可解释性强、易于调试，在320×240分辨率和结构化赛道场景下完全够用。对于教学实验平台，传统方法的简洁性和可维护性具有重要价值。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q2：为什么舵机直行中位是1450而不是理论值1500？</div>
+    <div class="a"><strong>答：</strong>舵机理论中位是1500，但实际标定发现存在<strong>机械安装偏差</strong>，舵机PWM为1450时车辆才沿直线行驶。这是工程实践中的常见现象——理论值与实际值之间存在系统偏差。所有控制计算都以1450作为直行参考点，确保了控制的准确性。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q3：为什么需要500Hz高频发送线程？</div>
+    <div class="a"><strong>答：</strong>底盘控制板（STM32）需要<strong>高频连续指令</strong>才能维持舵机位置。单次或低频发包（如只发一次、只在变化时发）不足以驱动舵机稳定在目标位置——舵机会因缺少持续PWM信号而回到中位或抖动。500Hz与原始底盘控制进程的频率一致，经验证是保证舵机稳定工作的必要频率。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q4：自适应EMA滤波的α值是如何确定的？</div>
+    <div class="a"><strong>答：</strong>通过多轮实车测试调优得出。α=0.75是在响应速度与平滑性之间的平衡点——太高会产生舵机抖动，太低则弯道跟随滞后。丢线时的α降低（0.50/0.35）是因为检测可靠性下降，应当更多信任历史值而非当前可能错误的检测结果。S弯+0.10是针对方向反转场景的专项优化，经验证能有效减少过渡段转向滞后。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q5：位置优选过滤的60px容差怎么来的？</div>
+    <div class="a"><strong>答：</strong>60像素约为车道宽度的1/3。这个值需要满足两个条件：①足够小以排除分叉口中间隔离带产生的假线（通常偏离正常位置50~80px以上）；②足够大以不影响正常弯道中车道线的偏移。丢线恢复时容差自动放宽到1.5倍（90px），避免S弯后车道位置大幅偏移导致有效线被误过滤。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q6：绿色禁区过滤为什么要用膨胀操作？</div>
+    <div class="a"><strong>答：</strong>HSV色彩空间生成的绿色掩码可能存在边缘不完整的空洞，膨胀操作（扩大掩码覆盖范围）可以确保绿色隔离带的边缘区域被完全覆盖。这样即使隔离带边缘的颜色阈值处于临界状态，也能被有效擦除，防止残余边缘被霍夫变换检测为车道线。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q7：转向模式从四轮异向改为阿克曼转向为什么这么重要？</div>
+    <div class="a"><strong>答：</strong>这是项目初期的一个<strong>关键bug修复</strong>。四轮异向模式下前后轮反向偏转，后轮也参与转向，导致车辆的转向特性与前轮转向（阿克曼）完全不同——同样的舵机指令会产生完全不同的转弯半径和车辆姿态。恢复为阿克曼转向后，车辆的转向行为与真实汽车一致，是所有后续调优工作的基础。这个教训说明了硬件配置参数正确性的重要性。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q8：系统的局限性是什么？未来如何改进？</div>
+    <div class="a"><strong>答：</strong><br>
+      ① <strong>控制算法</strong>：当前仅为P控制+滤波，无积分项（无法消除稳态误差）和微分项（无法预测趋势）。改进方向：引入PID控制或模型预测控制(MPC)。<br>
+      ② <strong>感知能力</strong>：单目视觉对光照变化、阴影、磨损车道线敏感。改进方向：多传感器融合（双目摄像头、激光雷达）。<br>
+      ③ <strong>功能单一</strong>：仅具备车道保持，无换道、避障、跟车等高级功能。改进方向：扩展行为决策层，加入有限状态机。<br>
+      ④ <strong>参数标定</strong>：主要依靠人工经验，耗时且难以最优。改进方向：参数自动调优、强化学习端到端控制。<br>
+      ⑤ <strong>测试体系</strong>：主要依靠定性观察。改进方向：建立标准化测试流程和量化指标体系。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q9：为什么用中位数法而不是最小二乘法拟合车道线？</div>
+    <div class="a"><strong>答：</strong>中位数法对<strong>离群值不敏感</strong>。即使经过六级过滤，车道线集合中仍可能混入少量异常线段。最小二乘法会因个别离群点而显著偏离正确结果（平方误差放大离群值影响），而中位数法则不受极端值影响，具有更好的鲁棒性。在非理想检测条件下，这是更安全的选择。</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="q">❓ Q10：你在项目中的具体贡献是什么？</div>
+    <div class="a"><strong>答：</strong>本人负责<strong>决策规划子系统设计与测试</strong>，具体包括：<br>
+      ① 决策控制算法设计——比例控制模型建立、控制参数标定<br>
+      ② 自适应平滑滤波策略——三级α自适应 + S弯反转加速机制<br>
+      ③ 弯道场景优化——EMA车道宽度平滑、自适应混合权重、曲线感知滤波<br>
+      ④ 多线程调度架构设计——三线程架构与线程安全机制<br>
+      ⑤ 安全保护机制——偏差限幅、舵机限幅、超时保护、超声波避障<br>
+      ⑥ 测试与验证——配合感知和执行模块联调，参与七轮算法迭代优化</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="card" style="text-align:center; color: #999; font-size: 0.9rem;">
+  <p>📄 基于睿驰科技智能小车实验平台 · NVIDIA Jetson Nano · Python + OpenCV</p>
+  <p>答辩准备资料 · 2026年7月</p>
+</div>
+
+</div>
+</body>
+</html>
